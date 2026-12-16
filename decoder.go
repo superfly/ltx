@@ -205,7 +205,7 @@ func (dec *Decoder) DecodePage(hdr *PageHeader, data []byte) error {
 		return io.EOF
 	} else if dec.state != statePage {
 		return fmt.Errorf("cannot read page header, expected %s", dec.state)
-	} else if uint32(len(data)) != dec.header.PageSize {
+	} else if len(data) != int(dec.header.PageSize) {
 		return fmt.Errorf("invalid page buffer size: %d, expecting %d", len(data), dec.header.PageSize)
 	}
 
@@ -243,8 +243,10 @@ func (dec *Decoder) DecodePage(hdr *PageHeader, data []byte) error {
 		if _, err := io.ReadFull(dec.r, compressed); err != nil {
 			return fmt.Errorf("read compressed data: %w", err)
 		}
-		if _, err := lz4.UncompressBlock(compressed, data); err != nil {
+		if n, err := lz4.UncompressBlock(compressed, data); err != nil {
 			return fmt.Errorf("decompress block: %w", err)
+		} else if n != len(data) {
+			return fmt.Errorf("invalid decompressed page size: %d, expecting %d", n, len(data))
 		}
 	} else {
 		// Old format: use LimitedReader workaround for lz4 frame concatenation.

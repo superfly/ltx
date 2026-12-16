@@ -3,6 +3,7 @@ package ltx_test
 import (
 	"bytes"
 	"crypto/rand"
+	"encoding/binary"
 	"io"
 	"reflect"
 	"testing"
@@ -103,6 +104,26 @@ func TestDecoder(t *testing.T) {
 	}
 	if got, want := dec.PostApplyPos(), (ltx.Pos{1, 0xe1899b6d587aaaaa}); got != want {
 		t.Fatalf("PostApplyPos=%s, want %s", got, want)
+	}
+}
+
+func TestDecoder_DecodePage_ShortBlock(t *testing.T) {
+	var buf bytes.Buffer
+	writeFileSpec(t, &buf, &ltx.FileSpec{
+		Header: ltx.Header{Version: ltx.Version, Flags: ltx.HeaderFlagNoChecksum, PageSize: 512, Commit: 1, MinTXID: 1, MaxTXID: 1},
+		Pages:  []ltx.PageSpec{{Header: ltx.PageHeader{Pgno: 1}, Data: make([]byte, 512)}},
+	})
+	// Declare a larger page size without changing the valid LZ4 block.
+	binary.BigEndian.PutUint32(buf.Bytes()[8:], 1024)
+
+	dec := ltx.NewDecoder(&buf)
+	if err := dec.DecodeHeader(); err != nil {
+		t.Fatal(err)
+	}
+	if err := dec.DecodePage(&ltx.PageHeader{}, make([]byte, 1024)); err == nil || err == io.EOF {
+		t.Fatalf("expected short page error, got %v", err)
+	} else if dec.PageN() != 0 {
+		t.Fatalf("short page counted as decoded")
 	}
 }
 
