@@ -205,7 +205,7 @@ func (dec *Decoder) DecodePage(hdr *PageHeader, data []byte) error {
 		return io.EOF
 	} else if dec.state != statePage {
 		return fmt.Errorf("cannot read page header, expected %s", dec.state)
-	} else if len(data) != int(dec.header.PageSize) {
+	} else if uint32(len(data)) != dec.header.PageSize {
 		return fmt.Errorf("invalid page buffer size: %d, expecting %d", len(data), dec.header.PageSize)
 	}
 
