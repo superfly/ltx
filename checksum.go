@@ -27,7 +27,7 @@ func ChecksumPages(dbPath string, pageSize, nPages, nWorkers uint32, checksums [
 	// Based on experimentation on a fly.io machine with a slow SSD, 512Mb is
 	// where checksumming starts to take >1s. As the database size increases, we
 	// get more benefit from an increasing number of workers. Doing a bunch of
-	// benchmarking on fly.io machines of difference sizes with a 1Gb database,
+	// benchmarking on fly.io machines of different sizes with a 1Gb database,
 	// 24 threads seems to be the sweet spot.
 	if nWorkers == 0 && pageSize*nPages > 512*1024*1024 {
 		nWorkers = 24

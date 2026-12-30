@@ -281,7 +281,7 @@ func (h Header) NoChecksum() bool {
 	return h.Flags&HeaderFlagNoChecksum != 0
 }
 
-// PreApplyPos returns the replication position before the LTX file is applies.
+// PreApplyPos returns the replication position before the LTX file is applied.
 func (h Header) PreApplyPos() Pos {
 	return Pos{
 		TXID:              h.MinTXID - 1,
@@ -518,7 +518,7 @@ type FileIterator interface {
 
 	// Prepares the next LTX file for reading with the Item() method.
 	// Returns true if another item is available. Returns false if no more
-	// items are available or if an error occured.
+	// items are available or if an error occurred.
 	Next() bool
 
 	// Returns an error that occurred during iteration.

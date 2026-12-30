@@ -77,7 +77,7 @@ func (dec *Decoder) Header() Header { return dec.header }
 // Trailer returns a copy of the trailer. File checksum available after Close().
 func (dec *Decoder) Trailer() Trailer { return dec.trailer }
 
-// PostApplyPos returns the replication position after underlying the LTX file is applied.
+// PostApplyPos returns the replication position after the underlying LTX file is applied.
 // Only valid after successful Close().
 func (dec *Decoder) PostApplyPos() Pos {
 	return Pos{
