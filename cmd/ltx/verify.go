@@ -22,7 +22,7 @@ func (c *VerifyCommand) Run(ctx context.Context, args []string) (ret error) {
 	fs := flag.NewFlagSet("ltx-verify", flag.ContinueOnError)
 	fs.Usage = func() {
 		fmt.Println(`
-The verify command reads one or more LTX files and verifies its integrity.
+The verify command reads one or more LTX files and verifies their integrity.
 
 Usage:
 

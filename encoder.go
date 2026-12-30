@@ -111,7 +111,7 @@ func (enc *Encoder) Header() Header { return enc.header }
 // Trailer returns a copy of the trailer. File checksum available after Close().
 func (enc *Encoder) Trailer() Trailer { return enc.trailer }
 
-// PostApplyPos returns the replication position after underlying the LTX file is applied.
+// PostApplyPos returns the replication position after the underlying LTX file is applied.
 // Only valid after successful Close().
 func (enc *Encoder) PostApplyPos() Pos {
 	return Pos{

@@ -229,7 +229,7 @@ func (c *Compactor) writePageBuffer(_ context.Context, pgno uint32) error {
 	var pageWritten bool
 	for i := len(c.inputs) - 1; i >= 0; i-- {
 		input := c.inputs[i]
-		// Skip if buffer does have matching page number.
+		// Skip if buffer does not have matching page number.
 		if input.buf.hdr.Pgno != pgno {
 			continue
 		}
